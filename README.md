@@ -1,4 +1,4 @@
-# npp-edge-viewer
+# npp-edge-dock
 
 A native dockable Chromium workspace inside **Notepad++** powered by PythonScript, `wxPython`, and the Chrome DevTools Protocol (CDP)—combining **Live Browser Preview**, an **Offline HTML Documentation Viewer**, and a **Live Slideshow Builder** in a single panel.
 
