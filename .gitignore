@@ -1,0 +1,21 @@
+# Generated documentation indexes & backups
+compiled_index.json
+compiled_styles.css
+*.orig
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & editor temporary files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.bak
+*.tmp
+
+#misc
+slides/
