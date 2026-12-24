@@ -41,25 +41,22 @@ A native dockable Chromium workspace inside **Notepad++** powered by PythonScrip
 
 ## Installation & Usage
 
-1. Copy the `npp_edge_dock` folder into your Notepad++ PythonScript scripts directory:
+1. Copy all .py files into **Notepad++ → plugins → Config → PythonScript → scripts** directory:
    ```text
-   <Notepad++>\plugins\Config\PythonScript\scripts\npp_edge_dock\
+   <Notepad++>\plugins\Config\PythonScript\scripts\
    ```
 2. *(Optional)* Place offline HTML documentation folders (e.g., extracted MDN docs) inside:
    ```text
    <Notepad++>\plugins\Config\PythonScript\docs\
    ```
-3. Create a small launcher script in `<Notepad++>\plugins\Config\PythonScript\scripts\` (or add to `startup.py`) calling any of the entry points:
+3. Create a small launcher script in `<Notepad++>\plugins\Config\PythonScript\scripts\` (or add to `startup.py`):
    ```python
-   import npp_edge_dock
+   from unified_launcher import UnifiedEdgeDockPanel
 
-   # Open directly into your preferred mode:
-   npp_edge_dock._open_in_mode("")      # run in default 'Live Preview' mode
-   # npp_edge_dock.show_live_preview()  # Live HTML / Markdown Preview
-   # npp_edge_dock.show_docs_viewer()   # Offline HTML Documentation Viewer
-   # npp_edge_dock.show_slide_preview() # Live Slideshow Deck Builder
+   UnifiedEdgeDockPanel.show_or_focus(delay_sec=0.0)
    ```
-4. Run your launcher script from **Plugins → PythonScript → Scripts** (or assign it to a toolbar button / keyboard shortcut in **Plugins → PythonScript → Configuration**).
+
+5. Run your launcher script from **Plugins → PythonScript → Scripts** (or assign it to a toolbar button / keyboard shortcut in **Plugins → PythonScript → Configuration**).
 
 ---
 
