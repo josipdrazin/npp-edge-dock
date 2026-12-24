@@ -51,7 +51,7 @@ A native dockable Chromium workspace inside **Notepad++** powered by PythonScrip
    ```
 3. Create a small launcher script in `<Notepad++>\plugins\Config\PythonScript\scripts\` (or add to `startup.py`):
    ```python
-   from unified_launcher import UnifiedEdgeDockPanel
+   from unified_viewer import UnifiedEdgeDockPanel
 
    UnifiedEdgeDockPanel.show_or_focus(delay_sec=0.0)
    ```
