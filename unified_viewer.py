@@ -8,7 +8,9 @@ import subprocess
 import threading
 import sys
 import wx
-
+from Npp import notepad
+if not os.path.isdir(os.path.join(notepad.getPluginConfigDir(), "PythonScript/docs")):
+    os.mkdir(os.path.join(notepad.getPluginConfigDir(), "PythonScript/docs"))
 try:
     from urllib.request import pathname2url
     from html.parser import HTMLParser
