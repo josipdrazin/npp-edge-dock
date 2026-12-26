@@ -37,11 +37,11 @@ Embed a full hardware-accelerated Chromium engine directly inside **Notepad++** 
 * **Notepad++** (x64)
 * **PythonScript** plugin (installed via Notepad++ *Plugins Admin*)
 * **wxPython** (installed in PythonScript's Python environment)  
-  For PythonScript with python3.XX bundled:
+  For PythonScript with python 3.x bundled:
     ```cmd
     pip install --target "C:\path\to\Notepad++\plugins\PythonScript\lib\site-packages" --only-binary=:all: --platform win_amd64 wxPython
     ```  
-  For PythonScript with python2.7 bundled:
+  For PythonScript with python 2.7 bundled:
     ```cmd
     pip install --target "C:\path\to\Notepad++\plugins\PythonScript\lib\site-packages" --only-binary=:all: --platform win_amd64 --python-version 27 --abi cp27m "wxPython<4.1"
     ```
