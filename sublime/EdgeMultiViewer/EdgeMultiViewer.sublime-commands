@@ -1,0 +1,6 @@
+[
+    {
+        "caption": "Edge Multi-Viewer: Toggle Floating Window",
+        "command": "toggle_edge_multi_viewer"
+    }
+]
