@@ -28,6 +28,7 @@ for %%P in (
 )
 
 set /p "NPP_DIR=Enter your Notepad++ folder path: "
+set "NPP_DIR=%NPP_DIR:"=%"
 if not exist "%NPP_DIR%\notepad++.exe" (
     echo [ERROR] notepad++.exe not found in "%NPP_DIR%".
     pause
@@ -37,7 +38,7 @@ if not exist "%NPP_DIR%\notepad++.exe" (
 :found_npp
 echo [OK] Found Notepad++ at: "%NPP_DIR%"
 
-:: Detect 32-bit vs 64-bit architecture from PythonScript DLL
+:: Detect 32-bit vs 64-bit architecture from native PE header of PythonScript.dll
 set "PS_DIR=%NPP_DIR%\plugins\PythonScript"
 if not exist "%PS_DIR%\PythonScript.dll" (
     echo [ERROR] PythonScript plugin not found at "%PS_DIR%".
@@ -47,7 +48,7 @@ if not exist "%PS_DIR%\PythonScript.dll" (
 )
 
 set "PIP_PLATFORM=win_amd64"
-powershell -NoProfile -Command "if ([System.Reflection.AssemblyName]::GetAssemblyName('%PS_DIR%\PythonScript.dll').ProcessorArchitecture -eq 'X86') { exit 1 }" 2>nul
+powershell -NoProfile -Command "$fs=[IO.File]::OpenRead('%PS_DIR%\PythonScript.dll'); $br=New-Object IO.BinaryReader($fs); $fs.Seek(0x3C,0)|Out-Null; $pe=$br.ReadInt32(); $fs.Seek($pe+4,0)|Out-Null; $m=$br.ReadUInt16(); $fs.Close(); if($m -eq 0x014c){exit 1}" 2>nul
 if errorlevel 1 set "PIP_PLATFORM=win32"
 
 :: Determine portable vs %APPDATA% PythonScript scripts path
@@ -57,17 +58,23 @@ if exist "%NPP_DIR%\doLocalConf.xml" (
     set "SCRIPTS_DIR=%APPDATA%\Notepad++\plugins\Config\PythonScript\scripts"
 )
 
-set "TARGET_DOCK_DIR=%SCRIPTS_DIR%\npp_edge_dock"
-set "SITE_PKGS=%PS_DIR%\Lib\site-packages"
+set "TARGET_PKG_DIR=%SCRIPTS_DIR%\npp_edge_dock"
+set "TARGET_CORE_DIR=%TARGET_PKG_DIR%\core"
+set "SITE_PKGS=%PS_DIR%\lib\site-packages"
 
 if not exist "%SCRIPTS_DIR%" mkdir "%SCRIPTS_DIR%"
-if not exist "%TARGET_DOCK_DIR%" mkdir "%TARGET_DOCK_DIR%"
+if not exist "%TARGET_CORE_DIR%" mkdir "%TARGET_CORE_DIR%"
 if not exist "%SITE_PKGS%" mkdir "%SITE_PKGS%"
 
-:: 2. Install wxPython (<4.1 for Python 2.7) if not already present
+:: 2. Install wxPython (auto-detect PythonScript 3 vs PythonScript 2.7)
 if not exist "%SITE_PKGS%\wx\__init__.py" (
-    echo [INFO] Installing wxPython ^(<4.1, %PIP_PLATFORM%^) into "%SITE_PKGS%"...
-    python -m pip install --only-binary=:all: --platform %PIP_PLATFORM% --python-version 27 --abi cp27m --target "%SITE_PKGS%" "wxPython<4.1"
+    if exist "%PS_DIR%\python3*.dll" (
+        echo [INFO] Detected PythonScript 3 ^(%PIP_PLATFORM%^). Installing wxPython...
+        python -m pip install --only-binary=:all: --platform %PIP_PLATFORM% --target "%SITE_PKGS%" wxPython
+    ) else (
+        echo [INFO] Detected PythonScript 2.7 ^(%PIP_PLATFORM%^). Installing wxPython ^<4.1...
+        python -m pip install --only-binary=:all: --platform %PIP_PLATFORM% --python-version 27 --abi cp27m --target "%SITE_PKGS%" "wxPython<4.1"
+    )
     if errorlevel 1 (
         echo [WARN] pip install failed. Ensure Python with pip is on PATH or install wxPython manually.
     )
@@ -75,14 +82,13 @@ if not exist "%SITE_PKGS%\wx\__init__.py" (
     echo [OK] wxPython already installed in "%SITE_PKGS%".
 )
 
-:: 3. Copy core modules into scripts\npp_edge_dock\
-echo [INFO] Copying core modules to "%TARGET_DOCK_DIR%"...
-copy /Y "%CORE_DIR%\*.py" "%TARGET_DOCK_DIR%\" >nul
+:: 3. Copy package and core modules into scripts\npp_edge_dock\
+echo [INFO] Copying npp_edge_dock package to "%TARGET_PKG_DIR%"...
+if exist "%REPO_ROOT%\__init__.py" copy /Y "%REPO_ROOT%\__init__.py" "%TARGET_PKG_DIR%\__init__.py" >nul
+copy /Y "%CORE_DIR%\*.py" "%TARGET_CORE_DIR%\" >nul
 
-:: 4. Copy shared helpers & launcher into scripts\
-echo [INFO] Copying helpers, npp_wx, and launcher to "%SCRIPTS_DIR%"...
-copy /Y "%CORE_DIR%\helpers.py" "%SCRIPTS_DIR%\helpers.py" >nul
-copy /Y "%CORE_DIR%\npp_wx.py" "%SCRIPTS_DIR%\npp_wx.py" >nul
+:: 4. Copy launcher into scripts\
+echo [INFO] Copying launcher to "%SCRIPTS_DIR%"...
 copy /Y "%NPP_PKG_DIR%\npp_edge_dock_launcher.py" "%SCRIPTS_DIR%\npp_edge_dock_launcher.py" >nul
 
 echo.
