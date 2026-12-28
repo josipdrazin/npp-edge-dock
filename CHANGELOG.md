@@ -1,4 +1,3 @@
-## [Unreleased]
 ### Added
 - **Standalone Offline Docs Mode (No Notepad++ Required):** Added `standalone_viewer.py` with drag-and-drop / `Ctrl+O` file preview and command-line documentation indexing.
 - **Sublime Text 4 support (`sublime_bridge.py`, `sublime_host_314.py`):**
