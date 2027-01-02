@@ -14,6 +14,9 @@ Embed a full hardware-accelerated Chromium engine directly inside **Notepad++** 
 ![Theater Mode](preview_theater_mode.png)
 
 ---
+[![
+Editing markdown with live preview in npp_edge_dock tool - Notepad++ plugin](https://img.youtube.com/vi/07qsSvcXoCw/maxresdefault.jpg)](https://youtu.be/07qsSvcXoCw)
+---
 
 ## Architecture
 
